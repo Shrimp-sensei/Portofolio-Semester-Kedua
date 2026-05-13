@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Ujian</title>
+    <!-- Css -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Aos -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <!-- Logo Connect -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  </head>
+  <body>
+    <!-- hero untuk background video -->
+    <header class="hero" id="top">
+      <video autoplay loop muted playsinline class="video-bg">
+        <source
+          src="Assets/Image-and-Video/sunset-lake-pixel-moewalls-com.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <div class="hero-overlay"></div>
+
+      <!-- Navbar -->
+      <nav class="navbar" id="navbar">
+        <a href="#top" class="logo" onclick="window.location.reload()"
+          >Mysite</a
+        >
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+        >
+          ☰
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+          <a href="#top">Home</a>
+          <a href="#about">About</a>
+          <a href="#project">Project</a>
+          <div class="nav-item-dropdown">
+  <button class="nav-link-btn">Connection<span class="arrow">▼</span></button>
+  <div class="dropdown-menu">
+    <a href="https://discord.gg/QUadwjvh"><i class="fab fa-discord"></i>  Discord</a>
+    <a href="https://instagram.com/Faizrahmatan._"><i class="fab fa-instagram"></i>  Instagram</a>
+    <a href="https://github.com/Shrimp-Sensei"><i class="fab fa-github"></i>  Github</a>
+    <a href="https://www.linkedin.com/in/faiz-rahmatan-2947a6403/"><i class="fab fa-linkedin"></i>  LinkedIn</a>
+  </div>
+</div>
+        </div>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark mode"
+        >
+          Background
+        </button>
+      </nav>
+
+      <!-- Hero Content -->
+      <div class="hero-content" id="Home">
+        <div data-aos="fade-right">
+          <h1>Selamat Datang</h1>
+        </div>
+        <div data-aos="fade-right" data-aos-delay="100">
+          <p>
+            Halo Semua. Kali ini saya akan memberikan penjelasan tentang diri
+            saya dan ingin berbagi pengalaman serta project-project yang telah
+            saya kerjakan.
+          </p>
+        </div>
+        <div data-aos="fade-right" data-aos-delay="200">
+          <a href="#about" class="cta-button">Selengkapnyeee</a>
+        </div>
+      </div>
+    </header>
+    <!-- About Me -->
+    <section class="about-me" id="about">
+      <div class="card-hover">
+        <div data-aos="zoom-in">
+          <img src="Assets/Image-and-Video/download.jfif" />
+        </div>
+      </div>
+      <div class="container">
+        <div class="about-content">
+          <div data-aos="fade-right" data-aos-delay="100">
+            <h2>About Me</h2>
+          </div>
+          <div data-aos="fade-right" data-aos-delay="200">
+            <p>
+              Halo Semua, nama saya faiz rahmatan,disini saya membuat sebuah
+              codingan yang berupa website portofolio, dan ya semoga kalian suka
+              dengan tampilannya.
+            </p>
+          </div>
+        </div>
+        <div data-aos="fade-right" data-aos-delay="300">
+          <div class="skills">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>PHP</span>
+            <span>Jaringan</span>
+            <span>design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Showcase -->
+    <section class="project-cont" id="project">
+      <div data-aos="flip-up">
+        <h3 id="text">Project Code Showcase</h3>
+      </div>
+      <div class="project-grid">
+        <div data-aos="zoom-in" data-aos-delay="100">
+          <div class="project-item">
+            <h5>Digital Time</h5>
+            <iframe
+              src="Assets/Project/digital time/index 3.html"
+              title="Digital Time"
+              scrolling="no"
+            ></iframe>
+          </div>
+        </div>
+        <div data-aos="zoom-in" data-aos-delay="200">
+        <div class="project-item">
+            <h5>Kalkulator</h5>
+            <iframe
+              src="Assets/Project/Kalkulator/Tugas 1.html"
+              title="Kalkulator"
+              scrolling="no"
+              ></iframe>
+            </div>
+          </div>
+          <div data-aos="zoom-in" data-aos-delay="300">
+          <div class="project-item">
+            <h5>Copied Color</h5>
+            <iframe
+              src="Assets/Project/Copied%20Color/index.html"
+              title="Copied Color"
+              scrolling="no"></iframe>
+        </div>
+    </section>
+    <!-- Footer -->
+     <footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>Mysite<span>.</span></h3>
+            <p>Terima kasih sudah berkunjung. dan saya harap kalian suka dengan ui nya. Sayonara!</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#project">Project</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Connect</h4>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/Faizrahmatan._/" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/faiz-rahmatan-2947a6403/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Shrimp-Sensei" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://discord.gg/QUadwjvh" title="Discord"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 Created by Faiz Rahmatan. All rights reserved.</p>
+    </div>
+</footer>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

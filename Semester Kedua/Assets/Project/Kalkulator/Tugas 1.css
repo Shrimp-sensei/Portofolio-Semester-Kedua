@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 320px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    font-size: 24px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    text-align: right;
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #764ba2;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 8px;
+}
+
+input[type="button"] {
+    width: 100%;
+    padding: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #667eea;
+    color: white;
+    transition: all 0.2s ease;
+}
+
+input[type="button"]:hover {
+    background-color: #764ba2;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+input[type="button"]:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+input[type="button"][value="="] {
+    background-color: #48bb78;
+}
+
+input[type="button"][value="="]:hover {
+    background-color: #38a169;
+}
+
+input[type="button"][value="C"] {
+    background-color: #f56565;
+}
+
+input[type="button"][value="C"]:hover {
+    background-color: #e53e3e;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 5px transparent;
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+    }
+}
+
+form {
+    animation: slideIn 0.6s ease-out;
+}
+
+h2 {
+    animation: glow 3s ease-in-out infinite;
+}
+
+input[type="button"] {
+    animation: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+input[type="button"]:active {
+    animation: pulse 0.6s;
+}

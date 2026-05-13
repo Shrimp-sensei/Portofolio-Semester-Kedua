@@ -1,0 +1,604 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    background: linear-gradient(200deg, #0f172a 0%, #111827 55%, #f27121 100%);
+    color: #f8fafc;
+    transition: background 0.6s ease, color 0.6s ease;
+    overflow-x: hidden;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center; /* Teks ke tengah secara vertikal */
+    justify-content: flex-start; /* Teks ke kiri sedikit */
+    color: white;
+    overflow: hidden;
+    padding-left: 8%; /* Memberikan jarak dari kiri lebih sedikit */
+}
+
+/* Pengaturan Video */
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Video memenuhi layar tanpa distorsi */
+    z-index: -2;
+}
+
+/* Layer Overlay Gelap */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Hitam transparan 50% */
+    z-index: -1;
+}
+
+/* Konten Teks */
+.hero-content {
+    text-align: Left; /* Teks rata kiri */
+    max-width: 800px;
+    padding: 0 20px;
+    cursor: default;
+}
+
+.hero-content h1 {
+    font-size: 4rem; /* Ukuran besar untuk judul */
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* Tombol Call to Action */
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #f27121, #ff6e5e);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.cta-button:hover {
+    background: linear-gradient(135deg, #ff7f50, #ea3d6f);
+    transform: translateY(-3px);
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.3rem 10%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+    font-size: 2rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: auto;
+    background: linear-gradient(90deg, #ff0047, #ff7300, #f7ff00, #24ff00, #00d2ff, #4b00ff, #ff00f2);
+    background-size: 300% 300%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow-text 4s ease infinite;
+}
+
+@keyframes rainbow-text {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+}
+
+.nav-links a:hover {
+    background: rgba(242, 113, 33, 0.8);
+    color: #fff;
+}
+
+/* Untuk bagian account */
+/* Container agar sejajar dengan menu lain */
+.nav-item-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Tombol utama: Menyamakan dengan gaya Home/About/Project */
+.nav-link-btn {
+  background-color: rgba(255, 255, 255, 0.1); /* Transparansi halus */
+  color: white;
+  padding: 8px 20px; /* Sesuaikan padding ini agar sama dengan menu lainnya */
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  border-radius: 25px; /* Bentuk pill yang sama */
+  transition: 0.3s;
+  font-family: inherit; /* Mengikuti font website kamu */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Efek Hover: Menyamakan dengan menu yang sudah ada */
+.nav-link-btn:hover, .nav-item-dropdown:hover .nav-link-btn {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Gaya Menu Dropdown yang muncul */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 110%; /* Muncul sedikit di bawah tombol */
+  left: 0;
+  background-color: #121212; /* Warna gelap solid agar teks terbaca jelas */
+  min-width: 150px;
+  border-radius: 15px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.4);
+  z-index: 10;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Link di dalam dropdown */
+.dropdown-menu a {
+  color: white;
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.dropdown-menu a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Tampilkan saat di-hover */
+.nav-item-dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Icon panah kecil */
+.arrow {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.theme-toggle {
+    border: none;
+    background: linear-gradient(135deg, #f27121, #e94057);
+    color: #fff;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+    margin-left: 1rem;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #ff8b54, #ff396b);
+}
+
+body.dark-mode {
+    background: linear-gradient(200deg, #050608 0%, #111827 65%, #2f1a0a 100%);
+    color: #f1f1f1;
+}
+
+body.dark-mode .navbar {
+    background: rgba(0, 0, 0, 0.85);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode .nav-links {
+    background: rgba(20, 20, 20, 0.85);
+}
+
+body.dark-mode .nav-links a:hover {
+    background: rgba(242, 113, 33, 0.9);
+}
+
+body.dark-mode .hero-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .hero-content h1,
+body.dark-mode .hero-content p,
+body.dark-mode .logo,
+body.dark-mode .nav-links a,
+body.dark-mode .theme-toggle {
+    color: #f1f1f1;
+}
+
+body.dark-mode .theme-toggle {
+    background: linear-gradient(135deg, #343a4e, #0b0f18);
+}
+
+body.dark-mode .theme-toggle:hover {
+    background: linear-gradient(135deg, #4a5469, #1a1f2d);
+}
+
+body.dark-mode .cta-button {
+    background: linear-gradient(135deg, #f27121, #e94057);
+}
+
+body.dark-mode .cta-button:hover {
+    background: #e94057;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    width: 2.4rem;
+    height: 2.2rem;
+    padding: 0;
+    position: relative;
+    z-index: 1100;
+    font-size: 1.5rem;
+    color: #fff;
+    line-height: 1;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    border-radius: 999px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle span + span {
+    margin-top: 6px;
+}
+
+.menu-toggle.active span:first-child {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:last-child {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding-left: 3%;
+    }
+
+    .hero-content {
+        padding: 0 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .navbar {
+        padding: 1rem 5%;
+    }
+
+    .logo {
+        font-size: 1.6rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0.5rem;
+        background: linear-gradient(135deg, #f27121, #e94057);
+        border: none;
+        padding: 0.8rem 1.2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+        background: linear-gradient(135deg, #ff7f50, #ff5078);
+        transform: translateY(-2px);
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 5%;
+        left: 5%;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 1rem 0;
+        border-radius: 25px;
+        margin-top: 0.8rem;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 1rem 1.2rem;
+        text-align: center;
+        border-radius: 0;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .nav-links a:hover {
+        background: rgba(242, 113, 33, 0.8);
+    }
+}
+
+/* About Me section */
+.about-me {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    max-width: 1100px;
+    margin: auto;
+    gap: 50px;
+    cursor: default;
+}
+
+.card-hover img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.card-hover img:hover {
+    transform: scale(1.05);
+}
+
+.skills {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top: 20px;
+}
+
+.skills span {
+    background: rgba(242, 113, 33, 0.8);
+    color: black;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.skills span:hover {
+    background: rgba(242, 113, 33, 1);
+    color: white;
+    transform: translateY(-3px);
+    cursor: default;
+}
+
+/* Project Showcase */
+section .project-cont {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.project-cont h3 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #f8fafc;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.project-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+}
+
+.project-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+#text {
+    text-align: center;
+}
+
+.project-item h5 {
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #f8fafc;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.project-item iframe {
+    width: 100%;
+    height: 500px;
+    border: none;
+}
+
+.project-item.kalkulator iframe {
+    height: 500px;
+}
+
+/* Footer CSS */
+.site-footer {
+    background: rgba(0, 0, 0, 0.4); /* Transparan gelap */
+    backdrop-filter: blur(10px); /* Efek kaca blur */
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    padding: 50px 0 20px 0;
+    margin-top: 100px; /* Jarak dari konten atas */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 30px;
+}
+
+.footer-section h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.footer-section h3 span {
+    color: #ff8c6b; /* Warna aksen sunset */
+}
+
+.footer-section h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.footer-section p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cccccc;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #ff8c6b;
+    padding-left: 5px;
+}
+
+.social-icons a {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 35px;
+    color: white;
+    margin-right: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.social-icons a:hover {
+    background: #ff8c6b;
+    transform: translateY(-5px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+    color: #888;
+}
